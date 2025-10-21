@@ -1,5 +1,6 @@
 from fastapi import FastAPI, UploadFile, File
 from typing import List
+from dotenv import load_dotenv
 from backend.models import (
     Recommendation,
     Reflection,
@@ -9,6 +10,7 @@ from backend.models import (
     WeatherRecord,
 )
 
+load_dotenv()
 app = FastAPI()
 
 @app.get("/recommendations", response_model=List[Recommendation])
